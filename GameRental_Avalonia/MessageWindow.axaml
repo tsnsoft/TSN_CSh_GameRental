@@ -1,0 +1,17 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GameRental_Avalonia.MessageWindow"
+        Title="Прокат настольных игр"
+        Icon="avares://GameRental_Avalonia/Assets/TSN-SOFT3.ico"
+        SizeToContent="WidthAndHeight" MinWidth="300" MaxWidth="560"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20" Spacing="18">
+        <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button x:Name="OkButton" Content="OK" MinWidth="80" HorizontalContentAlignment="Center" IsDefault="True" Click="Ok_Click" />
+            <Button x:Name="CancelButton" Content="Отмена" MinWidth="80" HorizontalContentAlignment="Center" IsCancel="True" Click="Cancel_Click" />
+        </StackPanel>
+    </StackPanel>
+</Window>

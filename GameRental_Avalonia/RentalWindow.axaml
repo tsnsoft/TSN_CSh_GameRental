@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GameRental_Avalonia.RentalWindow"
+        Title="Выдача"
+        Icon="avares://GameRental_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="520" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="20" ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto"
+          RowSpacing="10" ColumnSpacing="10">
+        <TextBlock Grid.Row="0" Text="Игра" VerticalAlignment="Center" />
+        <ComboBox x:Name="GameBox" Grid.Row="0" Grid.Column="1" HorizontalAlignment="Stretch"
+                  PlaceholderText="Выберите игру" SelectionChanged="GameBox_SelectionChanged" />
+
+        <TextBlock Grid.Row="1" Text="Клиент" VerticalAlignment="Center" />
+        <ComboBox x:Name="ClientBox" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch"
+                  PlaceholderText="Выберите клиента" />
+
+        <TextBlock Grid.Row="2" Text="Выдана" VerticalAlignment="Center" />
+        <CalendarDatePicker x:Name="DateOutBox" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Stretch" />
+
+        <TextBlock Grid.Row="3" Text="Вернуть до" VerticalAlignment="Center" />
+        <CalendarDatePicker x:Name="DatePlannedBox" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Stretch" />
+
+        <!-- Дату возврата видно, только если игру уже вернули -->
+        <TextBlock x:Name="ReturnedLabel" Grid.Row="4" Text="Возвращена" VerticalAlignment="Center" />
+        <CalendarDatePicker x:Name="DateReturnedBox" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Stretch" />
+
+        <TextBlock x:Name="PriceText" Grid.Row="5" Grid.Column="1" Foreground="#444444" />
+
+        <TextBlock x:Name="ErrorText" Grid.Row="6" Grid.ColumnSpan="2" Foreground="#B00020" TextWrapping="Wrap" />
+
+        <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Content="Сохранить" IsDefault="True" Click="Save_Click" />
+            <Button Content="Отмена" IsCancel="True" Click="Cancel_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

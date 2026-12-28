@@ -1,0 +1,105 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:models="using:GameRental_Core.Models"
+        x:Class="GameRental_Avalonia.MainWindow"
+        Title="Прокат настольных игр"
+        Icon="avares://GameRental_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="980" Height="600" MinWidth="760" MinHeight="420"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+        <Style Selector="DataGrid">
+            <Setter Property="IsReadOnly" Value="True" />
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BorderBrush" Value="#CCCCCC" />
+        </Style>
+    </Window.Styles>
+
+    <DockPanel Margin="12">
+        <!-- Строка состояния -->
+        <TextBlock x:Name="StatusText" DockPanel.Dock="Bottom" Margin="12,8,0,0" Foreground="#444444" />
+
+        <TabControl x:Name="Tabs">
+            <!-- Игры -->
+            <TabItem Header="Игры">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10" Margin="0,8,0,0">
+                    <WrapPanel Grid.Row="0" ItemSpacing="10" LineSpacing="8">
+                        <TextBox x:Name="GameSearch" Width="240" PlaceholderText="Поиск по названию"
+                                 TextChanged="GameFilter_Changed" />
+                        <ComboBox x:Name="GameGenre" Width="180" SelectionChanged="GameFilter_Changed" />
+                        <ComboBox x:Name="GameSort" Width="200" SelectionChanged="GameFilter_Changed" />
+                    </WrapPanel>
+                    <DataGrid x:Name="GamesGrid" Grid.Row="1" x:DataType="models:Game">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Width="*" Binding="{Binding Title}" />
+                            <DataGridTextColumn Header="Жанр" Width="140" Binding="{Binding Genre}" />
+                            <DataGridTextColumn Header="Игроков" Width="100" Binding="{Binding Players}" />
+                            <DataGridTextColumn Header="Тенге в сутки" Width="130" Binding="{Binding PricePerDay}" />
+                            <DataGridTextColumn Header="Всего" Width="90" Binding="{Binding Copies}" />
+                            <DataGridTextColumn Header="Свободно" Width="110" Binding="{Binding CopiesFree}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+                        <Button Content="Добавить" Click="AddGame_Click" />
+                        <Button Content="Изменить" Click="EditGame_Click" />
+                        <Button Content="Удалить" Click="DeleteGame_Click" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Клиенты -->
+            <TabItem Header="Клиенты">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10" Margin="0,8,0,0">
+                    <TextBox x:Name="ClientSearch" Grid.Row="0" Width="300" HorizontalAlignment="Left"
+                             PlaceholderText="Поиск по имени или телефону" TextChanged="ClientFilter_Changed" />
+                    <DataGrid x:Name="ClientsGrid" Grid.Row="1" x:DataType="models:Client">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Фамилия и имя" Width="*" Binding="{Binding FullName}" />
+                            <DataGridTextColumn Header="Телефон" Width="200" Binding="{Binding Phone}" />
+                            <DataGridTextColumn Header="Игр на руках" Width="140" Binding="{Binding GamesOut}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+                        <Button Content="Добавить" Click="AddClient_Click" />
+                        <Button Content="Изменить" Click="EditClient_Click" />
+                        <Button Content="Удалить" Click="DeleteClient_Click" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <!-- Прокат -->
+            <TabItem Header="Прокат">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="10" Margin="0,8,0,0">
+                    <WrapPanel Grid.Row="0" ItemSpacing="10" LineSpacing="8">
+                        <TextBox x:Name="RentalSearch" Width="300" PlaceholderText="Поиск по игре или клиенту"
+                                 TextChanged="RentalFilter_Changed" />
+                        <ComboBox x:Name="RentalFilter" Width="180" SelectionChanged="RentalFilter_Changed" />
+                    </WrapPanel>
+                    <DataGrid x:Name="RentalsGrid" Grid.Row="1" x:DataType="models:Rental">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Игра" Width="*" Binding="{Binding GameTitle}" />
+                            <DataGridTextColumn Header="Клиент" Width="*" Binding="{Binding ClientName}" />
+                            <!-- SortMemberPath: сортируем по самой дате, а не по её тексту -->
+                            <DataGridTextColumn Header="Выдана" Width="110" Binding="{Binding DateOutText}"
+                                                SortMemberPath="DateOut" />
+                            <DataGridTextColumn Header="Вернуть до" Width="120" Binding="{Binding DatePlannedText}"
+                                                SortMemberPath="DatePlanned" />
+                            <DataGridTextColumn Header="Сумма, тг" Width="110" Binding="{Binding Total}" />
+                            <DataGridTextColumn Header="Состояние" Width="180" Binding="{Binding State}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="10">
+                        <Button Content="Выдать игру" Click="AddRental_Click" />
+                        <Button Content="Принять возврат" Click="ReturnRental_Click" />
+                        <Button Content="Изменить" Click="EditRental_Click" />
+                        <Button Content="Удалить" Click="DeleteRental_Click" />
+                        <Button Content="Отчёты" Click="Reports_Click" />
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

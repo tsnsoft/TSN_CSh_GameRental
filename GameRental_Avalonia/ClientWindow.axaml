@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GameRental_Avalonia.ClientWindow"
+        Title="Клиент"
+        Icon="avares://GameRental_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="440" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="20" ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10" ColumnSpacing="10">
+        <TextBlock Grid.Row="0" Text="Фамилия и имя" VerticalAlignment="Center" />
+        <TextBox x:Name="NameBox" Grid.Row="0" Grid.Column="1" MaxLength="100" />
+
+        <TextBlock Grid.Row="1" Text="Телефон" VerticalAlignment="Center" />
+        <TextBox x:Name="PhoneBox" Grid.Row="1" Grid.Column="1" MaxLength="25" PlaceholderText="+7 701 000 00 01" />
+
+        <TextBlock x:Name="ErrorText" Grid.Row="2" Grid.ColumnSpan="2" Foreground="#B00020" TextWrapping="Wrap" />
+
+        <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Content="Сохранить" IsDefault="True" Click="Save_Click" />
+            <Button Content="Отмена" IsCancel="True" Click="Cancel_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

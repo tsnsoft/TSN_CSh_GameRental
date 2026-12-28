@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="GameRental_Avalonia.ReportWindow"
+        Title="Отчёты"
+        Icon="avares://GameRental_Avalonia/Assets/TSN-SOFT3.ico"
+        Width="760" Height="520" MinWidth="560" MinHeight="320"
+        WindowStartupLocation="CenterOwner">
+
+    <Grid Margin="16" RowDefinitions="Auto,*,Auto,Auto" RowSpacing="10">
+        <WrapPanel Grid.Row="0" ItemSpacing="10" LineSpacing="8">
+            <ComboBox x:Name="ReportBox" Width="230" SelectionChanged="Report_Changed" />
+            <StackPanel x:Name="PeriodPanel" Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="с" VerticalAlignment="Center" />
+                <CalendarDatePicker x:Name="FromBox" Width="150" SelectedDateChanged="Report_Changed" />
+                <TextBlock Text="по" VerticalAlignment="Center" />
+                <CalendarDatePicker x:Name="ToBox" Width="150" SelectedDateChanged="Report_Changed" />
+            </StackPanel>
+        </WrapPanel>
+
+        <!-- Шрифт одинаковой ширины: столбцы отчёта стоят ровно -->
+        <TextBox x:Name="ReportText" Grid.Row="1" IsReadOnly="True" AcceptsReturn="True"
+                 FontFamily="Consolas, Menlo, DejaVu Sans Mono, monospace"
+                 ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" />
+
+        <TextBlock x:Name="InfoText" Grid.Row="2" TextWrapping="Wrap" Foreground="#444444" />
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
+            <Button Content="Сохранить в файл" Click="Save_Click" />
+            <Button Content="Закрыть" IsCancel="True" Click="Close_Click" />
+        </StackPanel>
+    </Grid>
+</Window>
